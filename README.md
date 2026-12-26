@@ -2,7 +2,7 @@
 
 # RPS ARENA
 
-**Rock. Paper. Scissors. Powered by AI.**
+**Rock. Paper. Scissors**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
