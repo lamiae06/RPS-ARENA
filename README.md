@@ -100,4 +100,4 @@ These are ideas and are not implemented yet.
 **KABABI LAMIAE**
 
 - GitHub: (https://github.com/lamiae06)
-- LinkedIn: (https://www.linkedin.com/in/lamiae-kababi-509743322/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BPh3R78yfTHSacp8FD88tnQ%3D%3D)
+- LinkedIn: (https://www.linkedin.com/in/lamiae-kababi)
