@@ -1,0 +1,919 @@
+/* =========================================================
+   1. THEME VARIABLES AND BASE
+   ========================================================= */
+
+:root {
+  --bg: #070b1c;
+  --text: #f2f6ff;
+  --muted: #93a0c8;
+  --purple: #8b5cf6;
+  --blue: #2f6bff;
+  --cyan: #22d3ee;
+  --gold: #ffd43b;
+  --orange: #ff8a00;
+  --win: #34d399;
+  --lose: #fb7185;
+  --draw: #fbbf24;
+  --gradient: linear-gradient(135deg, var(--blue), var(--purple));
+  --gradient-gold: linear-gradient(135deg, var(--gold), var(--orange));
+  --border: rgba(96, 165, 250, 0.2);
+  --radius: 16px;
+  --display: "Chakra Petch", system-ui, sans-serif;
+  --brand: "Russo One", "Chakra Petch", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(700px 500px at 10% -5%, rgba(139, 92, 246, 0.26), transparent 70%),
+    radial-gradient(700px 500px at 95% 20%, rgba(34, 211, 238, 0.16), transparent 70%),
+    radial-gradient(900px 450px at 50% 108%, rgba(47, 107, 255, 0.24), transparent 70%),
+    linear-gradient(rgba(96, 165, 250, 0.055) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(96, 165, 250, 0.055) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--bg);
+
+  background-attachment: fixed;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+h1, h2, strong {
+  font-family: var(--display);
+}
+
+
+/* =========================================================
+   2. GLASS EFFECT
+   ========================================================= */
+
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(30, 44, 98, 0.62),
+    rgba(12, 18, 46, 0.72)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  width: 64px;
+  height: 64px;
+  flex: none;
+
+  filter: drop-shadow(0 0 14px rgba(47, 107, 255, 0.6));
+}
+
+.logo {
+  font: italic 400 1.9rem var(--brand);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.logo span {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.12em;
+}
+
+.subtitle {
+  color: var(--text);
+  font: 500 0.9rem var(--display);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 8px 14px;
+  font-size: 0.8rem;
+
+  border: 1px solid var(--border);
+  border-radius: 99px;
+
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: var(--lose);
+  box-shadow: 0 0 10px var(--lose);
+}
+
+.status[data-state="loading"] .status-dot {
+  background: var(--draw);
+  box-shadow: 0 0 10px var(--draw);
+  animation: blink 1s infinite;
+}
+
+.status[data-state="ready"] .status-dot {
+  background: var(--win);
+  box-shadow: 0 0 10px var(--win);
+}
+
+
+/* =========================================================
+   4. SCOREBOARD
+   ========================================================= */
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 22px;
+  text-align: center;
+}
+
+.score-label,
+.readout-label {
+  display: block;
+
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.score-value {
+  display: inline-block;
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-color {
+  color: #a78bfa;
+}
+
+.ai-color {
+  color: var(--cyan);
+}
+
+.bump {
+  animation: bump 0.6s ease;
+}
+
+
+/* =========================================================
+   5. BUTTONS
+   ========================================================= */
+
+.btn {
+  font: 700 0.95rem var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 11px 18px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px 20px;
+
+  font-size: 1rem;
+
+  color: var(--bg);
+  border: none;
+  background: var(--gradient-gold);
+
+  box-shadow: 0 10px 30px rgba(255, 159, 10, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 16px 40px rgba(255, 159, 10, 0.55);
+}
+
+
+/* =========================================================
+   6. GAME AREA
+   ========================================================= */
+
+.arena {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    250px
+    minmax(0, 1fr);
+
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card {
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.card.winner {
+  border-color: var(--win);
+
+  box-shadow:
+    0 0 44px rgba(52, 211, 153, 0.28);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-head h2 {
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+}
+
+.tag {
+  font-size: 0.72rem;
+  color: var(--muted);
+
+  padding: 4px 10px;
+
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+
+.card-player,
+.card-ai {
+  border-top-width: 3px;
+}
+
+.card-player:not(.winner) {
+  border-top-color: var(--cyan);
+}
+
+.card-ai:not(.winner) {
+  border-top-color: var(--purple);
+}
+
+
+/* =========================================================
+   7. WEBCAM — MEDIAPIPE
+   ========================================================= */
+
+.stage {
+  position: relative;
+
+  aspect-ratio: 1;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: rgba(7, 11, 28, 0.7);
+
+  border: 1px solid var(--border);
+}
+
+/* Webcam container */
+
+#webcam-container {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+/* MediaPipe video */
+
+#webcam-container video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+  opacity: 1;
+
+  transform: scaleX(-1);
+}
+
+/* Webcam placeholder */
+
+.stage-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  padding: 24px;
+
+  text-align: center;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stage-placeholder[hidden] {
+  display: none !important;
+}
+
+.placeholder-logo {
+  width: min(82%, 280px);
+  height: auto;
+}
+
+
+/* =========================================================
+   8. AI OPPONENT
+   ========================================================= */
+
+.ai-stage {
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(47, 107, 255, 0.24),
+      rgba(7, 11, 28, 0.7) 68%
+    );
+}
+
+.ai-stage::before {
+  content: "";
+
+  position: absolute;
+
+  width: 68%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  border: 2px dashed rgba(139, 92, 246, 0.45);
+
+  animation: spin 24s linear infinite;
+}
+
+.ai-hand {
+  position: relative;
+
+  font-family: var(--display);
+  font-weight: 700;
+
+  font-size: clamp(5rem, 11vw, 8.5rem);
+  line-height: 1.2;
+
+  color: #a78bfa;
+
+  animation: float 3s ease-in-out infinite;
+}
+
+.ai-stage.thinking::before {
+  animation-duration: 2s;
+  border-color: var(--cyan);
+}
+
+.ai-stage.thinking .ai-hand {
+  animation: shake 0.45s ease-in-out infinite;
+}
+
+.ai-stage.revealed .ai-hand {
+  animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+
+/* =========================================================
+   9. READOUT
+   ========================================================= */
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.readout strong {
+  font-size: 1.35rem;
+}
+
+.align-right {
+  text-align: right;
+}
+
+
+/* =========================================================
+   10. PREDICTION PROBABILITY BARS
+   ========================================================= */
+
+#prediction-results {
+  display: grid;
+  gap: 10px;
+
+  min-height: 80px;
+  align-content: center;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.prob {
+  display: grid;
+
+  grid-template-columns: 88px 1fr 44px;
+
+  align-items: center;
+  gap: 10px;
+
+  font-size: 0.82rem;
+}
+
+.prob-track {
+  height: 8px;
+
+  border-radius: 99px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  overflow: hidden;
+}
+
+.prob-fill {
+  height: 100%;
+  width: 0;
+
+  border-radius: inherit;
+
+  background: var(--gradient);
+
+  transition: width 0.15s linear;
+}
+
+.prob-value {
+  text-align: right;
+
+  color: var(--muted);
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   11. GAME RULES
+   ========================================================= */
+
+.rules {
+  list-style: none;
+
+  display: grid;
+  gap: 8px;
+
+  color: var(--muted);
+  font-size: 0.82rem;
+
+  margin-top: auto;
+}
+
+.rules li {
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.035);
+}
+
+
+/* =========================================================
+   12. CENTER CONTROLS
+   ========================================================= */
+
+.control {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+
+  padding: 24px 18px;
+
+  text-align: center;
+}
+
+.countdown {
+  min-height: 110px;
+
+  display: flex;
+  align-items: center;
+
+  font: 700 5.5rem var(--display);
+
+  background:
+    var(--gradient-gold);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+
+  filter:
+    drop-shadow(0 0 22px rgba(255, 159, 10, 0.45));
+}
+
+.countdown.shoot {
+  font-size: 3rem;
+}
+
+.countdown.tick {
+  animation: tick 0.7s ease-out;
+}
+
+
+/* =========================================================
+   13. RESULT
+   ========================================================= */
+
+.result {
+  min-height: 96px;
+}
+
+.result-title {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.result-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.result.show {
+  animation: rise 0.45s ease;
+}
+
+.result[data-outcome="win"] .result-title {
+  color: var(--win);
+}
+
+.result[data-outcome="lose"] .result-title {
+  color: var(--lose);
+}
+
+.result[data-outcome="draw"] .result-title,
+.result[data-outcome="invalid"] .result-title {
+  color: var(--draw);
+}
+
+
+/* =========================================================
+   14. GAME HISTORY
+   ========================================================= */
+
+.history {
+  padding: 20px 22px;
+}
+
+.history h2 {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  max-height: 300px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 11px 8px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+
+  font-weight: 500;
+  font-size: 0.72rem;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+tbody tr:not(.empty-row) {
+  animation: rise 0.4s ease;
+}
+
+.empty-row td {
+  text-align: center;
+
+  color: var(--muted);
+
+  padding: 26px;
+
+  border: none;
+}
+
+.badge {
+  display: inline-block;
+
+  padding: 3px 10px;
+
+  border-radius: 99px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.badge.win {
+  color: var(--win);
+  background: rgba(52, 211, 153, 0.13);
+}
+
+.badge.lose {
+  color: var(--lose);
+  background: rgba(251, 113, 133, 0.13);
+}
+
+.badge.draw {
+  color: var(--draw);
+  background: rgba(251, 191, 36, 0.13);
+}
+
+
+/* =========================================================
+   15. ANIMATIONS
+   ========================================================= */
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  25% {
+    transform: translateY(-16px) rotate(-10deg);
+  }
+
+  75% {
+    transform: translateY(8px) rotate(10deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.2) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tick {
+  from {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+
+/* =========================================================
+   16. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 960px) {
+
+  .arena {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .control {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .control .btn-primary {
+    max-width: 360px;
+  }
+
+}
+
+
+@media (max-width: 680px) {
+
+  .logo-mark {
+    width: 52px;
+    height: 52px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+  }
+
+  .app {
+    padding: 16px 12px 32px;
+    gap: 14px;
+  }
+
+  .arena {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .control {
+    order: 0;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .countdown {
+    min-height: 76px;
+    font-size: 4rem;
+  }
+
+  .result {
+    min-height: 76px;
+  }
+
+  .scoreboard {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 12px;
+  }
+
+  .scoreboard .btn {
+    grid-column: 1 / -1;
+  }
+
+  th,
+  td {
+    padding: 10px 4px;
+    font-size: 0.78rem;
+  }
+
+}
+
+
+/* =========================================================
+   17. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

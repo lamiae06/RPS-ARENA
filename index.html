@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070B1C">
+
+  <title>RPS ARENA – Rock. Paper. Scissors.</title>
+  <meta name="description" content="RPS ARENA: Rock. Paper. Scissors.">
+  <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Inter:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- ========== HEADER ========== -->
+
+    <header class="header">
+
+      <div class="brand">
+
+        <img class="logo-mark" src="logo-mark.svg" alt="" width="64" height="64">
+
+        <div>
+          <h1 class="logo">RPS <span>ARENA</span></h1>
+          <p class="subtitle">Rock. Paper. Scissors.</p>
+        </div>
+
+      </div>
+
+      <div class="status" id="model-status" data-state="offline" role="status">
+
+        <span class="status-dot"></span>
+
+        <span id="model-status-text">
+          AI Model Not Connected
+        </span>
+
+      </div>
+
+    </header>
+
+
+    <!-- ========== SCOREBOARD ========== -->
+
+    <section class="scoreboard glass" aria-label="Scoreboard">
+
+      <div class="score">
+
+        <span class="score-label">Player</span>
+
+        <strong class="score-value player-color" id="player-score">
+          0
+        </strong>
+
+      </div>
+
+      <div class="score">
+
+        <span class="score-label">Rounds</span>
+
+        <strong class="score-value" id="round-count">
+          0
+        </strong>
+
+      </div>
+
+      <div class="score">
+
+        <span class="score-label">AI</span>
+
+        <strong class="score-value ai-color" id="ai-score">
+          0
+        </strong>
+
+      </div>
+
+      <button class="btn btn-ghost" id="reset-btn" type="button">
+        ↺ Reset score
+      </button>
+
+    </section>
+
+
+    <!-- ========== MAIN GAME AREA ========== -->
+
+    <main class="arena">
+
+
+      <!-- LEFT: HUMAN PLAYER -->
+
+      <article class="card glass card-player" id="player-card">
+
+        <div class="card-head">
+
+          <h2>YOU</h2>
+
+          <span class="tag">Human</span>
+
+        </div>
+
+
+        <!-- Webcam -->
+
+        <div class="stage">
+
+          <!-- MediaPipe webcam video is added here by script.js -->
+
+          <div id="webcam-container"></div>
+
+          <div class="stage-placeholder" id="webcam-placeholder">
+
+            <img class="placeholder-logo" src="logo.svg" alt="RPS ARENA" width="600" height="500">
+
+            <p id="webcam-message">
+              Waiting for MediaPipe gesture recognition...
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Camera button -->
+
+        <button class="btn btn-ghost btn-wide" id="camera-btn" type="button">
+          Enable Camera
+        </button>
+
+
+        <!-- Prediction and confidence -->
+
+        <div class="readout">
+
+          <div>
+
+            <span class="readout-label">Prediction</span>
+
+            <strong id="player-prediction">—</strong>
+
+          </div>
+
+          <div class="align-right">
+
+            <span class="readout-label">Confidence</span>
+
+            <strong id="player-confidence">--%</strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Prediction probability bars -->
+
+        <div id="prediction-results">
+
+          <p class="muted">
+            Waiting for hand gesture...
+          </p>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- CENTER: GAME CONTROLS -->
+
+      <section class="control glass" aria-label="Game controls">
+
+
+        <!-- Countdown -->
+
+        <div class="countdown" id="countdown" aria-live="assertive">
+          VS
+        </div>
+
+
+        <!-- Result -->
+
+        <div class="result" id="result" aria-live="polite">
+
+          <h2 class="result-title" id="result-title">
+            Ready?
+          </h2>
+
+          <p class="result-text" id="result-text">
+            Press Start, then show your gesture on SHOOT!
+          </p>
+
+        </div>
+
+
+        <!-- Start game -->
+
+        <button class="btn btn-primary" id="start-btn" type="button">
+          Start Game
+        </button>
+
+      </section>
+
+
+
+      <!-- RIGHT: AI OPPONENT -->
+
+      <article class="card glass card-ai" id="ai-card">
+
+        <div class="card-head">
+
+          <h2>AI BOT</h2>
+
+          <span class="tag">Machine</span>
+
+        </div>
+
+
+        <!-- AI choice display -->
+
+        <div class="stage ai-stage" id="ai-stage">
+
+          <div class="ai-hand" id="ai-hand" aria-hidden="true">
+            ?
+          </div>
+
+        </div>
+
+
+        <!-- AI choice -->
+
+        <div class="readout">
+
+          <div>
+
+            <span class="readout-label">AI choice</span>
+
+            <strong id="ai-choice">Hidden</strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Game rules -->
+
+        <ul class="rules" aria-label="Rules">
+
+          <li>✊ Rock beats ✌️ Scissors</li>
+
+          <li>✌️ Scissors beats ✋ Paper</li>
+
+          <li>✋ Paper beats ✊ Rock</li>
+
+        </ul>
+
+      </article>
+
+    </main>
+
+
+
+    <!-- ========== GAME HISTORY ========== -->
+
+    <section class="history glass">
+
+      <h2>Game history</h2>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Round</th>
+              <th>Your Choice</th>
+              <th>AI Choice</th>
+              <th>Result</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="history-body">
+
+            <tr class="empty-row">
+
+              <td colspan="4">
+                No rounds played yet.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ========== JAVASCRIPT ========== -->
+
+  <!-- MediaPipe is loaded dynamically inside script.js -->
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
