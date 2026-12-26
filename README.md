@@ -72,32 +72,6 @@ A game in progress, with the round result, the score and the history. The predic
 
 Video frames are processed in your browser; the application code does not upload them.
 
-## Installation and Usage
-
-### Requirements
-
-- A modern web browser
-- A webcam
-- An internet connection, as MediaPipe and the model are loaded from online sources
-
-### Run locally
-
-Camera access requires HTTPS or `localhost`, so serve the folder with a local web server.
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>. On some systems the command is `python3`.
-
-### Play
-
-1. Click **Enable Camera** and allow camera access.
-2. Wait for the status to show **AI Model Connected**.
-3. Click **Start Game**.
-4. Show your gesture by the time **SHOOT!** appears, and hold it steady.
 
 ## Project Structure
 
@@ -118,15 +92,12 @@ Then open <http://localhost:8000>. On some systems the command is `python3`.
 
 These are ideas and are not implemented yet.
 
-- Pin the MediaPipe version instead of loading `@latest`
-- Save scores and history between sessions
 - Add a best-of-three or best-of-five match mode
 - Add sound effects with a mute option
-- Let players choose a camera
 
 ## Author
 
-**Your Name**
+**KABABI LAMIAE**
 
-- GitHub: [your-github-username](https://github.com/your-github-username)
-- LinkedIn: [your-linkedin-profile](https://www.linkedin.com/in/your-linkedin-profile)
+- GitHub: (https://github.com/lamiae06)
+- LinkedIn: (https://www.linkedin.com/in/lamiae-kababi-509743322/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BPh3R78yfTHSacp8FD88tnQ%3D%3D)
